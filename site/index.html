@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stutter Watchdog for Flight Simulator</title>
+<meta name="description" content="Finds out why Microsoft Flight Simulator 2024 stutters, and remembers every setting you changed.">
+<meta name="theme-color" content="#C9DCE8">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p>Stutter Watchdog</p>
+  <nav aria-label="Page"><a href="#install">Install</a><a href="#causes">Causes</a><a href="#help">Help</a><a href="https://github.com/andrewf13/msfs-stutter-watchdog">GitHub</a></nav>
+</header>
+<main>
+  <section class="top">
+    <h1>Why did the sim just stutter?</h1>
+    <p>Fly as usual. When you land, Stutter Watchdog tells you what caused the stutters. It also remembers every setting, driver and add-on you changed, and whether the change helped.</p>
+    <a class="button" href="https://github.com/andrewf13/msfs-stutter-watchdog/releases/latest/download/stutter-watchdog-setup.exe">Download for Windows 11</a>
+    <p class="soft">Free. For Microsoft Flight Simulator 2024.</p>
+    <iframe src="app/index.html" title="Stutter Watchdog with sample flights"></iframe>
+    <p class="soft">This is the real app with made-up flights. Pick a flight, hover over a stutter, or open Changes.</p>
+  </section>
+
+  <section id="install">
+    <h2>Get in the air</h2>
+    <ol>
+      <li><h3>1. Install it</h3><p>Run the download. If Windows doesn't recognise it, choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
+      <li><h3>2. Allow frame timing</h3><p>Press the button in the app and say yes to Windows. Then sign out of Windows and back in. You only do this once.</p></li>
+      <li><h3>3. Go flying</h3><p>That's it. It waits in the tray and wakes up when the sim does. You'll get a message after you land.</p></li>
+    </ol>
+  </section>
+
+  <section id="causes">
+    <h2>What it can tell you</h2>
+    <table>
+      <tr><th scope="row">Graphics memory full</th><td>Textures are too big for your graphics card.</td></tr>
+      <tr><th scope="row">PC memory full</th><td>Something else is using the memory the sim needs.</td></tr>
+      <tr><th scope="row">Loading from the drive</th><td>The sim is waiting for scenery to arrive.</td></tr>
+      <tr><th scope="row">Another program</th><td>It names the one that got busy, such as a backup or an update.</td></tr>
+      <tr><th scope="row">Device drivers</th><td>Often audio, USB or network gear.</td></tr>
+      <tr><th scope="row">Processor slowed down</th><td>Usually heat or a power setting.</td></tr>
+      <tr><th scope="row">Graphics card</th><td>One frame was too much for it.</td></tr>
+      <tr><th scope="row">The sim on the processor</th><td>Too much terrain, traffic or add-on work at once.</td></tr>
+      <tr><th scope="row">Waiting for the screen</th><td>Frames are ready but held up, often by two frame limits fighting.</td></tr>
+    </table>
+    <p class="soft" style="margin-top:16px">It works this out from what your PC was doing in that second. It's a strong hint, not proof.</p>
+  </section>
+
+  <section id="tips">
+    <h2>Finding the culprit faster</h2>
+    <p><b>Change one thing at a time.</b> If you change five, it can tell you things got better, but not which one did it.</p>
+    <p><b>Give each change 20 minutes of flying</b>, in the same aircraft if you can. Before that it says it's too soon to tell.</p>
+    <p><b>Write down what it can't see</b>, such as a BIOS setting. There's a box for that on the Changes page.</p>
+  </section>
+
+  <section id="help">
+    <h2>If something isn't working</h2>
+    <details><summary>My flight didn't show up</summary><p>Flights under two minutes aren't kept, and the first 30 seconds don't count while scenery loads. Open the app while the sim is running: the line at the top says what it's doing.</p></details>
+    <details><summary>It says it can't time the sim's frames</summary><p>Press <b>Allow frame timing</b>, then sign out of Windows and back in. Restarting the PC works too.</p></details>
+    <details><summary>A setting keeps changing by itself</summary><p>Press <b>Ignore</b> beside it on the Changes page. You can bring it back from Settings.</p></details>
+    <details><summary>Will it slow the sim down?</summary><p>It reads the PC once a second and gives way to the sim. The window closes completely when you shut it, so only a small program is left in the tray.</p></details>
+    <details><summary>Does it change my settings, or send anything?</summary><p>No. It only reads settings, and your history stays in a folder on your PC.</p></details>
+    <details><summary>What does "Allow frame timing" do?</summary><p>It adds your account to a Windows group called Performance Log Users, so the app never needs to run as administrator. To undo it, open Terminal as administrator and run <code>net localgroup "Performance Log Users" your-name /delete</code></p></details>
+    <details><summary>How do I remove it?</summary><p>Uninstall it from Windows Settings, under Apps.</p></details>
+  </section>
+</main>
+<footer class="soft">
+  <p>Frame timing by <a href="https://github.com/GameTechDev/PresentMon">PresentMon</a> from Intel. Not connected with Microsoft or any aircraft maker.</p>
+</footer>
+</body>
+</html>
